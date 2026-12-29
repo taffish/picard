@@ -1,47 +1,33 @@
-# taf-picard
+# Picard
 
-TAFFISH wrapper for [Picard](https://github.com/broadinstitute/picard), the
-Broad Institute Java command-line toolkit for manipulating high-throughput
-sequencing data and formats such as FASTQ, SAM, BAM, CRAM, and VCF.
+Picard converts sequencing data between formats, marks duplicate reads and reports quality metrics.
 
-## Package Identity
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-| Field | Value |
-| --- | --- |
-| name | `picard` |
-| command | `taf-picard` |
-| version | `3.5.0-r1` |
-| kind | `tool` |
-| container | `ghcr.io/taffish/picard:3.5.0-r1` |
-| upstream | Picard `3.5.0` |
-| runtime version | `Version:3.5.0` from a concrete Picard tool such as `FastqToSam --version`; jar manifest also reports `Implementation-Version: 3.5.0` and `htsjdk-Version: 5.0.0` |
+**TAFFISH Tool** · `picard` · `3.5.0-r1` · [Upstream](https://broadinstitute.github.io/picard/) · [TAFFISH Hub](https://taffish.github.io/en/apps/picard/3.5.0-r1/)
 
-## What This App Provides
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-This app packages the official Picard `3.5.0` release jar, pinned by SHA256.
-The image includes:
+## Installation
 
-- `picard`, a small launcher for the official upstream `picard.jar`;
-- OpenJDK 17, required by Picard 3.x;
-- R and `Rscript`, needed by Picard chart and metrics tools such as
-  `MeanQualityByCycle`, `QualityScoreDistribution`, and
-  `CollectInsertSizeMetrics`;
-- the self-contained Java dependencies bundled inside the upstream release
-  jar, including HTSJDK `5.0.0`.
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-Picard 3.5.0 upgrades HTSJDK from 4.2.0 to 5.0.0. This adds full CRAM 3.1
-write support and faster BAM/CRAM I/O, fixes flow-based and physical-location
-duplicate marking, and includes fixes for `FilterVcf`, fingerprinting,
-`RevertSam`, and several metrics tools. Upstream also removed direct `.sra`
-input support and retained the Java 17 requirement.
+Container platforms: `linux/amd64`, `linux/arm64`.
 
-## Reproducibility
+```sh
+taf update
+taf install picard 3.5.0-r1
+```
 
-- Upstream tag commit: `a53d7ebd975606b79ca0eaddb7bf93f555ec4db4`.
-- Official release JAR SHA256:
-  `b7d97861c3a54ba5a421f5a317f38382f955803862d30ef4aca2bcdc54943631`.
-- The image records the upstream version, commit, JAR digest, and HTSJDK
-  version in `/opt/picard/TAFFISH-SOURCE.txt`.
+## Quick Start
+
+Use a single-end FASTQ file named `reads.fq`.
+
+```sh
+taf-picard-v3.5.0-r1 picard FastqToSam  F1=reads.fq  O=reads.bam  SM=sample  RG=rg1
+```
+
+Check `reads.bam` for the unaligned reads assigned to sample `sample` and read group `rg1`.
 
 ## Usage
 
@@ -114,7 +100,7 @@ taf-picard picard MeanQualityByCycle \
   CHART_OUTPUT=mean_quality.pdf
 ```
 
-## Command Mode
+### Command Mode
 
 This is a normal TAFFISH tool app with command mode enabled. The TAFFISH entry
 is intentionally thin:
@@ -137,7 +123,81 @@ The short form `taf-picard -- FastqToSam ...` also passes `FastqToSam` to the
 default launcher, but the explicit `taf-picard picard ...` form is clearer and
 matches the rest of the TAFFISH tool-app style.
 
-## Runtime Notes
+### TAFFISH help
+
+```sh
+taf-picard-v3.5.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/picard/3.5.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+Picard handles FASTQ, SAM, BAM and CRAM. The CRAM conversion example also uses a reference FASTA. Duplicate metrics and per-cycle quality summaries are written to separate text files, with a PDF chart for the quality example.
+
+## Technical Details
+
+Release: [v3.5.0-r1](https://github.com/taffish/picard/tree/v3.5.0-r1) · [Package manifest](https://github.com/taffish/picard/blob/7989682a9b4e34d283283beb1639489d6bdd211a/taffish.toml) · Image: `ghcr.io/taffish/picard:3.5.0-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [Picard](https://github.com/broadinstitute/picard), the
+Broad Institute Java command-line toolkit for manipulating high-throughput
+sequencing data and formats such as FASTQ, SAM, BAM, CRAM, and VCF.
+
+</details>
+
+<details>
+<summary>Package Identity</summary>
+
+| Field | Value |
+| --- | --- |
+| name | `picard` |
+| command | `taf-picard` |
+| version | `3.5.0-r1` |
+| kind | `tool` |
+| container | `ghcr.io/taffish/picard:3.5.0-r1` |
+| upstream | Picard `3.5.0` |
+| runtime version | `Version:3.5.0` from a concrete Picard tool such as `FastqToSam --version`; jar manifest also reports `Implementation-Version: 3.5.0` and `htsjdk-Version: 5.0.0` |
+
+</details>
+
+<details>
+<summary>What This App Provides</summary>
+
+This app packages the official Picard `3.5.0` release jar, pinned by SHA256.
+The image includes:
+
+- `picard`, a small launcher for the official upstream `picard.jar`;
+- OpenJDK 17, required by Picard 3.x;
+- R and `Rscript`, needed by Picard chart and metrics tools such as
+  `MeanQualityByCycle`, `QualityScoreDistribution`, and
+  `CollectInsertSizeMetrics`;
+- the self-contained Java dependencies bundled inside the upstream release
+  jar, including HTSJDK `5.0.0`.
+
+Picard 3.5.0 upgrades HTSJDK from 4.2.0 to 5.0.0. This adds full CRAM 3.1
+write support and faster BAM/CRAM I/O, fixes flow-based and physical-location
+duplicate marking, and includes fixes for `FilterVcf`, fingerprinting,
+`RevertSam`, and several metrics tools. Upstream also removed direct `.sra`
+input support and retained the Java 17 requirement.
+
+</details>
+
+<details>
+<summary>Reproducibility</summary>
+
+- Upstream tag commit: `a53d7ebd975606b79ca0eaddb7bf93f555ec4db4`.
+- Official release JAR SHA256:
+  `b7d97861c3a54ba5a421f5a317f38382f955803862d30ef4aca2bcdc54943631`.
+- The image records the upstream version, commit, JAR digest, and HTSJDK
+  version in `/opt/picard/TAFFISH-SOURCE.txt`.
+
+</details>
+
+<details>
+<summary>Runtime Notes</summary>
 
 Set `PICARD_JAVA_XMX` to control the Java heap size. The default is `2g`:
 
@@ -164,7 +224,10 @@ files; when CRAM 3.0 is required, convert explicitly with a compatible tool
 that exposes format-version selection, such as `samtools view -O
 cram,version=3.0` through `taf-samtools`.
 
-## Platform Notes
+</details>
+
+<details>
+<summary>Platform Notes</summary>
 
 The image is intended for native `linux/amd64` and `linux/arm64` builds.
 Picard is distributed as a Java jar. HTSJDK 5.0.0 includes native
@@ -172,7 +235,10 @@ Picard is distributed as a Java jar. HTSJDK 5.0.0 includes native
 GKL acceleration libraries remain architecture-specific and may fall back to
 Java implementations. The packaged functional paths remain available.
 
-## Boundaries
+</details>
+
+<details>
+<summary>Boundaries</summary>
 
 This app packages the standard upstream `picard.jar`, Java 17, and R/Rscript.
 It does not package GATK, samtools, bwa, reference genomes, interval lists,
@@ -193,7 +259,10 @@ and reading. They do not validate production-scale performance, every Picard
 tool, every input format, GAR/Google Cloud path-provider behavior, or
 scientific correctness on real sequencing datasets.
 
-## Smoke Coverage
+</details>
+
+<details>
+<summary>Smoke Coverage</summary>
 
 The app smoke metadata checks:
 
@@ -210,7 +279,15 @@ The app smoke metadata checks:
 - `SamFormatConverter` writes a tiny CRAM 3.1 file and `ValidateSamFile` reads
   it back using a local reference.
 
-## Upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Upstream
 
 - Source: <https://github.com/broadinstitute/picard>
 - Website: <https://broadinstitute.github.io/picard/>
@@ -221,3 +298,7 @@ The app smoke metadata checks:
   <https://broadinstitute.github.io/picard/>; Broad Institute. Upstream also
   lists `biotools:picard_tools` and `RRID:SCR_006525`. No DOI or PMID is
   listed by the upstream citation block.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
