@@ -8,6 +8,10 @@ Picard converts sequencing data between formats, marks duplicate reads and repor
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**Picard 3.5.0** provides a single `picard` launcher for the Java toolkit. Put a tool name such as `FastqToSam` or `MarkDuplicates` after `picard`. Chart tools have R support. Default CRAM 3.1 output requires a compatible reader.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
