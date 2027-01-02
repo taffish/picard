@@ -8,7 +8,7 @@ Picard is developed by the [Picard project](https://broadinstitute.github.io/pic
 
 **TAFFISH Tool** · `picard` · `3.5.0-r1`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/picard/3.5.0-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/picard/3.5.0-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/picard) and [GHCR](https://github.com/taffish/picard/pkgs/container/picard).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
